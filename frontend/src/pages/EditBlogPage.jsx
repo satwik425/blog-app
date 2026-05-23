@@ -12,7 +12,7 @@ function EditBlogPage() {
     const fetchBlog = async () => {
       try {
         const res = await axios.get(
-          "http://localhost:3000/api/user/getAllBlogs",
+          "https://blog-app-on4m.onrender.com/api/user/getAllBlogs",
           { withCredentials: true }
         );
         const blog = res.data.blogs.find((b) => b._id === blogId);
@@ -28,7 +28,7 @@ function EditBlogPage() {
     e.preventDefault();
     try {
       await axios.patch(
-        `http://localhost:3000/api/user/update/${blogId}`,
+        `https://blog-app-on4m.onrender.com/api/user/update/${blogId}`,
         {
           blog: content,
           date: new Date().toISOString(),

@@ -13,7 +13,7 @@ const Register = () => {
     e.preventDefault();
     try {
       const res = await axios.post(
-        "http://localhost:3000/api/auth/register",
+        "https://blog-app-on4m.onrender.com/api/auth/register",
         { user_name, email, password },
         { withCredentials: true }
       );

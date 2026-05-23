@@ -12,7 +12,7 @@ const Login = ({ setIsLoggedIn }) => {
     e.preventDefault();
     try {
       const res = await axios.post(
-        "http://localhost:3000/api/auth/login",
+        "https://blog-app-on4m.onrender.com/api/auth/login",
         { email, password },
         { withCredentials: true }
       );

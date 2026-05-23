@@ -23,7 +23,7 @@ const CommentPage = () => {
   useEffect(() => {
     const fetchComments = async () => {
       try {
-        const res = await axios.get(`http://localhost:3000/api/userComments/commentsByPost/${blogId}`, { withCredentials: true });
+        const res = await axios.get(`https://blog-app-on4m.onrender.com/api/userComments/commentsByPost/${blogId}`, { withCredentials: true });
         setComments(res.data.comments);
       } catch (err) {
         console.error("Error fetching comments:", err);
@@ -37,7 +37,7 @@ const CommentPage = () => {
     if (!newComment.trim()) return;
     try {
       const res = await axios.post(
-        "http://localhost:3000/api/userComments/write_comment",
+        "https://blog-app-on4m.onrender.com/api/userComments/write_comment",
         { blogId, content: newComment },
         { withCredentials: true }
       );
@@ -51,7 +51,7 @@ const CommentPage = () => {
   // Delete a comment
   const handleDeleteComment = async (id) => {
     try {
-      await axios.delete(`http://localhost:3000/api/userComments/delete_comment/${id}`,{ withCredentials: true });
+      await axios.delete(`https://blog-app-on4m.onrender.com/api/userComments/delete_comment/${id}`,{ withCredentials: true });
       setComments(comments.filter((c) => c._id !== id));
     } catch (err) {
       console.error("Error deleting comment:", err);

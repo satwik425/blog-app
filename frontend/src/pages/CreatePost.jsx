@@ -11,7 +11,7 @@ function CreatePost() {
     e.preventDefault();
     try {
       await axios.post(
-        "http://localhost:3000/api/user/write",
+        "https://blog-app-on4m.onrender.com/api/user/write",
         {
           blog: content,
           date: new Date().toISOString(),

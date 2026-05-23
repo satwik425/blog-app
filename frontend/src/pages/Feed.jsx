@@ -37,7 +37,7 @@ const Feed = () => {
     const fetchBlogs = async () => {
       try {
         const res = await axios.get(
-          "http://localhost:3000/api/user/getAllBlogs",
+          "https://blog-app-on4m.onrender.com/api/user/getAllBlogs",
           { withCredentials: true }
         );
         setBlogs(res.data.blogs);
@@ -50,7 +50,7 @@ const Feed = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:3000/api/user/delete/${id}`, {
+      await axios.delete(`https://blog-app-on4m.onrender.com/api/user/delete/${id}`, {
         withCredentials: true,
       });
       setBlogs(blogs.filter((b) => b._id !== id));
