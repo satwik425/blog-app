@@ -13,7 +13,7 @@ const app=express();
 
 app.use(express.json());                //midddleware
 app.use(cors({
-  origin: "process.env.FRONTEND_URI",   // frontend URL
+  origin: process.env.FRONTEND_URI,   // frontend URL
   credentials: true 
 }));                      //midddleware
 app.use(cookieParser());            //midddleware
