@@ -31,7 +31,11 @@ const authController =  async (req, res) => {
         email: newUser.email},
         process.env.JWT_SECRET)
 
-        res.cookie("token",token);
+        res.cookie("token",token,{
+          httpOnly: true,
+      secure: true,       
+      sameSite: "none"
+        });
     return res.status(201).json({
         message: "user created successfully",
         user: { id: newUser._id, userName: newUser.userName, email: newUser.email }
@@ -67,7 +71,12 @@ const authController =  async (req, res) => {
      process.env.JWT_SECRET);
 
     // Send token as cookie
-    res.cookie("token", token, { httpOnly: false});
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: true,       
+      sameSite: "none"
+    
+    });
 
     return res.status(200).json({
       message: "Login successful",
